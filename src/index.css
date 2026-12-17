@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+/* Fallback theme variables until ThemeProvider applies the saved palette. */
+:root {
+  --bg: #f3f1e7;
+  --card: #fdfcf7;
+  --text: #333f30;
+  --muted: #7d8a74;
+  --border: #e4e3d4;
+  --accent: #7d9b6a;
+  --accent-soft: #e6ebdc;
+  --on-accent: #ffffff;
+  --radius-card: 1.6rem;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 10px 28px -14px rgba(0, 0, 0, 0.18);
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  /* System-only font stacks: no network fonts required. */
+  font-family: ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-serif {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+}
+
+/* Animated water waves inside the hydration gauge. */
+@keyframes wave-slide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.wave-track {
+  animation: wave-slide 3.2s linear infinite;
+}
+
+.wave-track-back {
+  animation: wave-slide 5.4s linear infinite reverse;
+}
+
+/* Gentle rising bubbles inside the hydration vessel. */
+@keyframes bubble-rise {
+  0% {
+    transform: translateY(0) scale(0.7);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.55;
+  }
+  85% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateY(-90px) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.bubble {
+  position: absolute;
+  bottom: 10%;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.55);
+  animation: bubble-rise 3.6s ease-in infinite;
+  pointer-events: none;
+}
+
+/* Subtle tactile bounce when a drink is poured. */
+@keyframes vessel-pulse {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.vessel-pulse {
+  animation: vessel-pulse 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Pop-in for filled water cups. */
+@keyframes cup-pop {
+  0% {
+    transform: scale(0.85);
+  }
+  60% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Safe area padding for Android bottom gesture bars. */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+select,
+input,
+textarea {
+  font-family: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
